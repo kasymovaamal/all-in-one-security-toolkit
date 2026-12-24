@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Not found — Security Toolkit{% endblock %}
+{% block content %}
+<section class="notfound">
+  <h1>404</h1>
+  <p>That page doesn't exist in the toolkit.</p>
+  <a class="btn btn-primary" href="{{ url_for('home') }}">← Back to Home</a>
+</section>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}{{ tool.name }} — Security Toolkit{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb">
+  <a href="{{ url_for('home') }}">Home</a> <span>/</span> <span>{{ tool.name }}</span>
+</nav>
+
+<header class="tool-header">
+  <span class="tool-header-icon">{{ tool.icon }}</span>
+  <div>
+    <div class="tool-header-num">Tool 0{{ tool.num }} of 5</div>
+    <h1>{{ tool.name }}</h1>
+    <p>{{ tool.tagline }}</p>
+  </div>
+</header>
+
+<div class="tool-layout">
+  <!-- Left: info -->
+  <div class="tool-info">
+    <div class="info-block">
+      <h3>What it does</h3>
+      <p>{{ tool.what }}</p>
+    </div>
+    <div class="info-block">
+      <h3>Why it matters</h3>
+      <p>{{ tool.why }}</p>
+    </div>
+    <div class="info-block">
+      <h3>How to use it</h3>
+      <ol>
+        {% for step in tool.how %}<li>{{ step }}</li>{% endfor %}
+      </ol>
+    </div>
+    <div class="info-block">
+      <h3>What to test</h3>
+      <ul>
+        {% for item in tool.test %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+    </div>
+    {% if tool.note %}
+    <div class="info-note">ℹ️ {{ tool.note }}</div>
+    {% endif %}
+  </div>
+
+  <!-- Right: live panel -->
+  <div class="tool-panel">
+    <h3>Try it live</h3>
+    <form id="tool-form" onsubmit="return false;">
+      {% for f in tool.fields %}
+      <label class="field">
+        <span>{{ f.label }}</span>
+        {% if f.type == 'select' %}
+          <select name="{{ f.name }}">
+            {% for opt in f.options %}
+            <option value="{{ opt }}" {% if opt == f.default %}selected{% endif %}>{{ opt }}</option>
+            {% endfor %}
+          </select>
+        {% else %}
+          <input type="{{ f.type }}" name="{{ f.name }}"
+                 placeholder="{{ f.placeholder }}" value="{{ f.default }}">
+        {% endif %}
+      </label>
+      {% endfor %}
+      <button class="btn btn-primary" onclick="runTool('{{ tool.endpoint }}', 'tool-form', 'tool-out')">
+        {{ tool.button }}
+      </button>
+    </form>
+    <div class="result-label">Result</div>
+    <pre class="out" id="tool-out">Enter an input above and run the tool.</pre>
+  </div>
+</div>
+
+<nav class="tool-nav">
+  {% if prev_tool %}
+    <a href="{{ url_for('tool_page', slug=prev_tool.slug) }}">← {{ prev_tool.icon }} {{ prev_tool.name }}</a>
+  {% else %}<span></span>{% endif %}
+  {% if next_tool %}
+    <a href="{{ url_for('tool_page', slug=next_tool.slug) }}">{{ next_tool.icon }} {{ next_tool.name }} →</a>
+  {% else %}<span></span>{% endif %}
+</nav>
+{% endblock %}

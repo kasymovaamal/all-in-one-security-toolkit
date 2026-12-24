@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}All-in-One Security Toolkit — Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-badge">🛡️ All-in-One</div>
+  <h1>Security Toolkit</h1>
+  <p class="hero-sub">
+    Five essential security checks, brought together in one simple dashboard.
+    Instead of juggling separate tools, run every check from one place —
+    scan ports, test passwords, spot phishing, grade websites, and crack weak hashes.
+  </p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="#tools">Explore the tools ↓</a>
+    <a class="btn btn-ghost" href="{{ url_for('about') }}">How it works</a>
+  </div>
+  <div class="hero-stats">
+    <div><strong>5</strong><span>security modules</span></div>
+    <div><strong>1</strong><span>unified dashboard</span></div>
+    <div><strong>100%</strong><span>runs locally</span></div>
+  </div>
+</section>
+
+<section id="tools" class="tools-section">
+  <h2 class="section-title">The Toolkit</h2>
+  <p class="section-sub">Click any tool to open its own page with a description, usage guide, and a live panel to try it.</p>
+
+  <div class="tool-grid">
+    {% for t in tools %}
+    <a class="tool-card" href="{{ url_for('tool_page', slug=t.slug) }}">
+      <div class="tool-card-top">
+        <span class="tool-icon">{{ t.icon }}</span>
+        <span class="tool-num">0{{ t.num }}</span>
+      </div>
+      <h3>{{ t.name }}</h3>
+      <p>{{ t.tagline }}</p>
+      <span class="tool-link">Open tool →</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="how-section">
+  <h2 class="section-title">How it works</h2>
+  <div class="flow">
+    <div class="flow-step"><span>🖥️</span>Browser dashboard</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><span>🐍</span>Flask backend</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><span>🔧</span>Security module</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><span>📊</span>Result on page</div>
+  </div>
+  <p class="section-sub">
+    Each tool is an independent Python module. The Flask server connects the
+    dashboard buttons to those modules — click a button, it runs the matching
+    module and sends the result back to the page.
+  </p>
+</section>
+{% endblock %}

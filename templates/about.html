@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}About — Security Toolkit{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb">
+  <a href="{{ url_for('home') }}">Home</a> <span>/</span> <span>About</span>
+</nav>
+
+<section class="about">
+  <h1>About the project</h1>
+  <p class="lead">
+    The All-in-One Security Toolkit combines five security checks that an
+    analyst would normally run as separate tools into a single, simple web
+    dashboard — built with Python and Flask, running entirely on your own machine.
+  </p>
+
+  <div class="info-block">
+    <h3>The problem</h3>
+    <p>
+      Security work often means running several quick checks across different
+      tools: one for ports, another for breached passwords, another for
+      suspicious links, and so on. Switching between them is slow and scattered.
+    </p>
+  </div>
+
+  <div class="info-block">
+    <h3>The solution</h3>
+    <p>
+      One dashboard that brings the most useful checks together. Each tool has
+      its own page with a clear explanation and a live panel, so results come
+      with context — not just raw output.
+    </p>
+  </div>
+
+  <div class="info-block">
+    <h3>Architecture</h3>
+    <div class="flow">
+      <div class="flow-step"><span>🖥️</span>Browser</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span>🐍</span>Flask backend</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span>🔧</span>Module</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span>📊</span>Result</div>
+    </div>
+    <ul>
+      <li><strong>Backend:</strong> Python + Flask. Each module is an independent, testable function.</li>
+      <li><strong>Frontend:</strong> HTML + CSS, multi-page site with a shared layout.</li>
+      <li><strong>Runs locally</strong> at <code>http://127.0.0.1:5000</code> — no server, no cost.</li>
+    </ul>
+  </div>
+
+  <div class="info-block">
+    <h3>The five modules</h3>
+    <div class="about-tools">
+      {% for t in tools %}
+      <a class="about-tool" href="{{ url_for('tool_page', slug=t.slug) }}">
+        <span>{{ t.icon }}</span>
+        <div><strong>{{ t.name }}</strong><em>{{ t.tagline }}</em></div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="info-block">
+    <h3>Possible extensions</h3>
+    <ul>
+      <li>A machine-learning phishing classifier instead of heuristics.</li>
+      <li>A database to save scan history.</li>
+      <li>Exporting results as a PDF report.</li>
+    </ul>
+  </div>
+</section>
+{% endblock %}
