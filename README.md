@@ -1,4 +1,4 @@
-# 🛡️ All-in-One Security Toolkit
+#  All-in-One Security Toolkit
 
 A single web dashboard that brings together five common security checks that
 an analyst would otherwise run as separate tools. Built with Python + Flask,
